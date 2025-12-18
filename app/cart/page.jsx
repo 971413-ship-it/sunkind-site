@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from '@supabase/supabase-js'
 import supabaseConfig from '@/lib/supabase'
+import Image from "next/image";
 
 const supabase = createClient(supabaseConfig.supabaseUrl, supabaseConfig.supabaseKey)
 
@@ -38,27 +39,14 @@ export default function CartPage() {
     if (cart.length === 0) return;
 
     // Redirect to Amazon for purchase
-    // You can customize this URL to point to your specific Amazon product page
-    window.location.href = "https://www.amazon.com";
+    // Uses the specific Amazon URL for the first item in cart
+    window.location.href = cart[0].amazonUrl;
   };
 
   const updateCart = (newCart) => {
     setCart(newCart);
     if (user) {
       localStorage.setItem(`cart_${user.id}`, JSON.stringify(newCart));
-    }
-  };
-
-  const addItem = (product) => {
-    const existingItem = cart.find(item => item.id === product.id);
-    if (existingItem) {
-      updateCart(cart.map(item =>
-        item.id === product.id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      ));
-    } else {
-      updateCart([...cart, { ...product, quantity: 1 }]);
     }
   };
 
@@ -132,9 +120,11 @@ export default function CartPage() {
                   <Card className="rounded-xl shadow-lg">
                     <CardContent className="p-6">
                       <div className="flex items-center gap-6">
-                        <img
+                        <Image
                           src={item.image}
                           alt={item.name}
+                          width={80}
+                          height={80}
                           className="w-20 h-20 object-cover rounded-lg"
                         />
                         <div className="flex-1">

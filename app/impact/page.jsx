@@ -1,10 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Sun, Heart, Sparkles } from "lucide-react";
-import Link from "next/link";
 
 export default function ImpactPage() {
   const impacts = [

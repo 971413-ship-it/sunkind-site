@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Sun, Heart, Sparkles, ShoppingBag } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function SunKindLanding() {
   return (
@@ -48,9 +49,11 @@ export default function SunKindLanding() {
             className="relative"
           >
             <div className="rounded-[3rem] bg-white shadow-2xl p-10 rotate-2">
-              <img
+              <Image
                 src="/sunflower-charm.jpeg"
                 alt="Crochet Sunflower Charm"
+                width={300}
+                height={300}
                 className="rounded-3xl"
               />
             </div>
@@ -82,9 +85,11 @@ export default function SunKindLanding() {
           transition={{ duration: 1 }}
           className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16"
         >
-          <img
+          <Image
             src="/sunflower-on-charm.jpeg"
             alt="Sunflower charm on bag"
+            width={500}
+            height={400}
             className="rounded-[3rem] shadow-2xl"
           />
           <div>

@@ -8,8 +8,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from '@supabase/supabase-js'
 import supabaseConfig from '@/lib/supabase'
+import Image from "next/image";
 
 const supabase = createClient(supabaseConfig.supabaseUrl, supabaseConfig.supabaseKey)
+
+// EASY TO EDIT: All Amazon redirect URLs in one place
+const AMAZON_URLS = {
+  1: "https://www.amazon.com/sunkind-classic-sunflower-charm",
+  2: "https://www.amazon.com/sunkind-deluxe-sunflower-set", 
+  3: "https://www.amazon.com/sunkind-mini-sunflower-pin"
+};
 
 export default function ShopPage() {
   const [user, setUser] = useState(null);
@@ -29,21 +37,24 @@ export default function ShopPage() {
       name: "Classic Sunflower Charm",
       price: "$25",
       image: "/sunflower-charm.jpeg",
-      description: "Hand-crocheted yellow sunflower charm, perfect for bags and backpacks."
+      description: "Hand-crocheted yellow sunflower charm, perfect for bags and backpacks.",
+      amazonUrl: AMAZON_URLS[1]
     },
     {
       id: 2,
       name: "Deluxe Sunflower Set",
       price: "$45",
       image: "/sunflower-on-charm.jpeg",
-      description: "Set of two charms with reinforced stitching for extra durability."
+      description: "Set of two charms with reinforced stitching for extra durability.",
+      amazonUrl: AMAZON_URLS[2]
     },
     {
       id: 3,
       name: "Mini Sunflower Pin",
       price: "$15",
       image: "/sunflower-charm.jpeg",
-      description: "Smaller version ideal for jackets and hats."
+      description: "Smaller version ideal for jackets and hats.",
+      amazonUrl: AMAZON_URLS[3]
     }
   ];
 
@@ -101,9 +112,11 @@ export default function ShopPage() {
             >
               <Card className="rounded-3xl shadow-xl bg-white overflow-hidden hover:shadow-2xl transition-shadow">
                 <div className="p-6">
-                  <img
+                  <Image
                     src={product.image}
                     alt={product.name}
+                    width={400}
+                    height={192}
                     className="w-full h-48 object-cover rounded-2xl mb-4"
                   />
                   <CardContent className="p-0">

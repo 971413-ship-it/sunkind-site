@@ -25,7 +25,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email: formData.email,
         password: formData.password,
       });
@@ -33,7 +33,7 @@ export default function LoginPage() {
       if (error) throw error;
 
       window.location.href = "/success";
-    } catch (error) {
+    } catch {
       alert("Invalid email or password!");
     } finally {
       setLoading(false);
@@ -118,7 +118,7 @@ export default function LoginPage() {
 
             <div className="mt-8 text-center">
               <p className="text-gray-600">
-                Don't have an account?{" "}
+                Don&apos;t have an account?{" "}
                 <Link href="/signup" className="text-yellow-600 hover:text-yellow-700 font-medium">
                   Sign up
                 </Link>
